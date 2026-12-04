@@ -96,6 +96,8 @@ main{order:1}.m{max-width:94%}}
 .empty .logo{width:140px;height:140px;margin:0 auto 18px;border-radius:0;animation:fl2 4s ease-in-out infinite alternate}
 .empty .logo.fb{border-radius:42px;font-size:64px}
 @keyframes fl2{to{transform:translateY(-9px)}}
+.logo{width:56px;height:56px}.logo img{object-position:center}
+.empty .logo{width:150px;height:150px}
 </style></head><body>
 <div class="bg"><i></i><i></i><i></i><i></i></div>
 <div id="app">
@@ -141,7 +143,9 @@ function paint(L,t){const M=$('#msgs');if(!M||!L.isConnected)return;const nb=M.s
 function gobtn(){const b=$('#go');if(!b)return;b.innerHTML=busy?I.stop:I.send;b.onclick=busy?()=>ctl&&ctl.abort():send;b.setAttribute('aria-label',busy?'Berhenti':'Kirim')}
 function OPTS(t,q){const od=$('#opts');if(t.o){od.innerHTML=`<span>${t.ol}</span>`+t.o.map(x=>`<button class="chip${opts[cur]==x?' on':''}">${x}</button>`).join('');od.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{opts[cur]=opts[cur]==b.textContent?'':b.textContent;S.set('opts',opts);od.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.textContent==opts[cur]))})}else od.remove();
 if(t.f){$('#at').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let x=String(r.result);if(x.length>7500){x=x.slice(0,7500);toast('File dipotong 7.500 karakter')}q.value=(q.value?q.value+'\n\n':'')+x;q.oninput()};r.readAsText(f);e.target.value=''}}}
-function fixLogos(){document.querySelectorAll('img.lg').forEach(i=>{const f=()=>{const p=i.parentNode;p.classList.add('fb');p.innerHTML=I.spark};if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f,{once:true})})}
+let CROP=null;
+function trim(img,cb){if(CROP)return cb(CROP);try{const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=img.naturalWidth,H=c.height=img.naturalHeight;x.drawImage(img,0,0);const d=x.getImageData(0,0,W,H).data;let a=W,b=H,e=0,f=0;for(let y=0;y<H;y++)for(let w=0;w<W;w++)if(d[(y*W+w)*4+3]>12){if(w<a)a=w;if(w>e)e=w;if(y<b)b=y;if(y>f)f=y}if(e>a&&f>b){const o=document.createElement('canvas');o.width=e-a+1;o.height=f-b+1;o.getContext('2d').drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);CROP=o.toDataURL('image/png')}}catch{}cb(CROP)}
+function fixLogos(){document.querySelectorAll('img.lg').forEach(i=>{const f=()=>{const p=i.parentNode;p.classList.add('fb');p.innerHTML=I.spark},g=()=>trim(i,u=>{if(u&&i.src!==u)i.src=u});if(i.complete&&!i.naturalWidth)f();else{i.addEventListener('error',f,{once:true});if(i.complete)g();else i.addEventListener('load',g,{once:true})}})}
 function send(){const q=$('#q'),t=q.value.trim();if(!t||busy)return;q.value='';q.style.height='auto';(hist[cur]=hist[cur]||[]).push({r:'user',c:t});add('user',t);run()}
 async function run(){const tab=cur,T=TOOLS.find(x=>x.id==tab),list=hist[tab],o=opts[tab]||'';busy=true;gobtn();const L=add('a','',1);let out='';ctl=new AbortController();
 try{const last=list[list.length-1].c;
