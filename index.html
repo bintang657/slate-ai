@@ -119,6 +119,49 @@ nav .tab .l{display:none!important}
 nav .tab .e{width:auto;font-size:20px;transition:transform .5s cubic-bezier(.2,1.5,.4,1),color .3s}
 nav .tab.on{color:#fff}
 nav .tab.on .e{transform:translateY(-2px) scale(1.2)}}
+/* ===== SKIN V2: kaca gelap 3D hidup ===== */
+body{background:#030304}
+.bg{background:radial-gradient(120% 80% at 50% -10%,#15161b 0,#050506 55%,#000 100%)}
+.bg::before{opacity:.8}
+.bg i{display:block!important;border:0;box-shadow:none;filter:blur(46px);mix-blend-mode:screen;opacity:.55;background:radial-gradient(circle,rgba(190,200,255,.55),rgba(255,255,255,.08) 45%,transparent 70%)}
+.bg i:nth-child(2){background:radial-gradient(circle,rgba(255,255,255,.5),transparent 68%)}
+.bg i:nth-child(3){background:radial-gradient(circle,rgba(160,175,255,.45),transparent 68%)}
+.bg i:nth-child(4){opacity:.3}
+.bg::after{content:"";position:absolute;left:-60%;right:-60%;bottom:-8%;height:52%;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 60px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/60px 100%;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent 82%);mask-image:linear-gradient(to top,#000,transparent 82%);animation:grid 7s linear infinite}
+@keyframes grid{to{background-position:0 60px,0 0}}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%,rgba(255,255,255,.05));box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -18px 40px -24px rgba(255,255,255,.12)}
+@media(min-width:761px){#app{grid-template-columns:268px 1fr;gap:18px;padding:18px;max-width:1280px}nav{padding:18px 12px;gap:4px}}
+.brand{padding:4px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{animation:logo3 6s ease-in-out infinite alternate}
+@keyframes logo3{from{transform:perspective(200px) rotateY(-14deg) rotateX(4deg)}to{transform:perspective(200px) rotateY(14deg) rotateX(-4deg)}}
+.tab{transition:.35s cubic-bezier(.2,.8,.2,1)}
+.tab:hover{transform:translateX(4px) translateZ(0)}
+header{padding:18px 24px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+header h1{font-size:20px}
+#msgs{padding:18px 24px;gap:14px}
+#msgs>*{width:100%;max-width:820px}
+#msgs>.m{margin-inline:auto}
+.m.u{margin-left:auto!important;width:fit-content}
+.m.a{width:fit-content}
+.m{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 14px 30px -18px #000}
+.m:hover{transform:translateY(-2px)}
+.empty .logo{width:92px;height:92px;border-radius:30px;animation:logo3 5s ease-in-out infinite alternate,fl2 4s ease-in-out infinite alternate;box-shadow:0 30px 60px -20px rgba(255,255,255,.35),0 0 60px rgba(255,255,255,.2),inset 0 1px 0 #fff}
+.chip{backdrop-filter:blur(10px);box-shadow:0 8px 20px -12px #000,inset 0 1px 0 rgba(255,255,255,.18)}
+.chip:hover{transform:translateY(-3px) scale(1.03)}
+.bar{padding:12px 20px 18px;max-width:880px;width:100%;margin:0 auto}
+.bar .in{background:rgba(255,255,255,.04);box-shadow:inset 0 2px 14px rgba(0,0,0,.7),0 16px 30px -20px #000}
+.ic:not(.mic){background:linear-gradient(160deg,#fff,#c4c4ca);color:#000;border:0;box-shadow:0 0 28px -4px rgba(255,255,255,.45),inset 0 1px 0 #fff;transition:.25s}
+.ic:not(.mic):hover{transform:translateY(-2px) scale(1.06)}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+#app{perspective:1700px}
+nav{transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg)*1.5)) translateZ(24px);transform-style:preserve-3d;will-change:transform}
+main{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.bg i{translate:var(--px,0) var(--py,0)}}
+@media(max-width:760px){
+#app{padding:10px 10px max(10px,env(safe-area-inset-bottom));gap:10px}
+header{padding:14px 16px 10px}#msgs{padding:12px 14px}.bar{padding:8px 12px 12px}
+.bg::after{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.bg::after,.logo,.empty .logo,.bg i{animation:none!important}}
 </style></head><body>
 <div class="bg"><i></i><i></i><i></i><i></i></div>
 <div id="app">
@@ -198,4 +241,7 @@ $('#rs').onclick=()=>{if(confirm('Hapus semua chat dan pengaturan?')){localStora
 $('#clr').innerHTML=I.trash+'Hapus chat';$('#clr').onclick=()=>{if(!(hist[cur]||[]).length)return;hist[cur]=[];S.set('hist',hist);render();toast('Chat dihapus')};
 addEventListener('pointermove',e=>document.querySelectorAll('.glass').forEach(g=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}));
 render();fixLogos();
+
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let x=0,y=0,tx=0,ty=0;const s=document.documentElement.style;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});(function f(){x+=(tx-x)*.06;y+=(ty-y)*.06;s.setProperty('--rx',(-y*2.6).toFixed(3)+'deg');s.setProperty('--ry',(x*3.4).toFixed(3)+'deg');s.setProperty('--px',(x*50).toFixed(1)+'px');s.setProperty('--py',(y*50).toFixed(1)+'px');requestAnimationFrame(f)})()})();
+
 </script></body></html>
