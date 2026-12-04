@@ -109,6 +109,16 @@ main{order:1}.m{max-width:94%}}
 /* hapus ring/lingkaran di tab bawah (hover lengket & outline fokus di HP) */
 nav .tab,nav .tab:focus,nav .tab:focus-visible,nav .tab:active{outline:0!important;-webkit-tap-highlight-color:transparent}
 nav .tab:not(.on),nav .tab:not(.on):hover,nav .tab:not(.on):focus,nav .tab:not(.on):active{background:none!important;border-color:transparent!important;box-shadow:none!important;transform:none!important}
+/* nav bawah: terkunci selayar, indikator yang bergeser */
+.ind{display:none;position:absolute;left:0;top:0;border-radius:18px;z-index:0;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.24);box-shadow:0 0 24px -6px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .55s cubic-bezier(.2,1.15,.3,1),width .3s,height .3s}
+@media(max-width:760px){
+nav{overflow:hidden!important;justify-content:space-between;gap:0;padding:6px}
+nav .ind{display:block}
+nav .tab{flex:1 1 0;min-width:0;padding:11px 0;justify-content:center;gap:0;background:none!important;border-color:transparent!important;box-shadow:none!important;animation:none!important;position:relative;z-index:1}
+nav .tab .l{display:none!important}
+nav .tab .e{width:auto;font-size:20px;transition:transform .5s cubic-bezier(.2,1.5,.4,1),color .3s}
+nav .tab.on{color:#fff}
+nav .tab.on .e{transform:translateY(-2px) scale(1.2)}}
 </style></head><body>
 <div class="bg"><i></i><i></i><i></i><i></i></div>
 <div id="app">
@@ -139,8 +149,10 @@ let cur=S.get('tab','chat'),hist=S.get('hist',{}),cfg=S.get('cfg',{name:''}),bus
 const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),1800)};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function md(t){return esc(t).replace(/```(\w*)\n?([\s\S]*?)```/g,'<pre><code>$2</code></pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/^#{1,4} (.+)$/gm,'<b>$1</b>').replace(/^[-*] /gm,'• ').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/!\[img\]\((.+?)\)/g,'<img src="$1" alt="hasil gambar">').replace(/\[([^\]\n]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener" style="color:#fff">$1</a>')}
-function nav(){const n=$('#nav');n.querySelectorAll('.tab').forEach(x=>x.remove());TOOLS.forEach(t=>{const b=document.createElement('button');b.className='tab'+(t.id==cur?' on':'');b.innerHTML=`<span class="e">${I[t.e]}</span><span class="l">${t.n}</span>`;b.onclick=()=>{cur=t.id;S.set('tab',cur);render()};n.appendChild(b)})}
-function render(){if(busy&&ctl)ctl.abort();busy=false;nav();{const a=$('#nav .on'),n=$('#nav');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}const t=TOOLS.find(x=>x.id==cur);$('#ttl').textContent=t.n;$('#sub').textContent=t.d;$('#clr').style.display=t.set?'none':'';const v=$('#view');
+function moveInd(first){const n=$('#nav'),a=n.querySelector('.tab.on'),i=n.querySelector('.ind');if(!a||!i)return;if(first)i.style.transition='none';i.style.width=a.offsetWidth+'px';i.style.height=a.offsetHeight+'px';i.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;if(first){void i.offsetWidth;i.style.transition=''}}
+function nav(){const n=$('#nav');let first=false;if(!n.querySelector('.tab')){first=true;TOOLS.forEach(t=>{const b=document.createElement('button');b.className='tab';b.dataset.id=t.id;b.setAttribute('aria-label',t.n);b.innerHTML=`<span class="e">${I[t.e]}</span><span class="l">${t.n}</span>`;b.onclick=()=>{cur=t.id;S.set('tab',cur);render()};n.appendChild(b)});const i=document.createElement('i');i.className='ind';n.appendChild(i)}n.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.id==cur));moveInd(first)}
+addEventListener('resize',()=>moveInd(true));addEventListener('load',()=>moveInd(true));
+function render(){if(busy&&ctl)ctl.abort();busy=false;nav();const t=TOOLS.find(x=>x.id==cur);$('#ttl').textContent=t.n;$('#sub').textContent=t.d;$('#clr').style.display=t.set?'none':'';const v=$('#view');
 if(t.set)return settings(v);
 v.innerHTML=`<div id="msgs"></div><div class="opts" id="opts"></div><div class="bar">${t.f?`<button class="ic mic" id="at" aria-label="Lampirkan file">${I.clip}</button><input type="file" id="fi" hidden accept=".txt,.md,.csv,.json,.js,.py,.html,.css,text/*">`:''}<div class="in"><textarea id="q" rows="1" placeholder="${t.ph}"></textarea></div><button class="ic mic" id="mic" aria-label="Suara">${I.mic}</button><button class="ic btn p" id="go" aria-label="Kirim">${I.send}</button></div>`;
 const q=$('#q');q.oninput=()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px'};q.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&innerWidth>760){e.preventDefault();send()}};gobtn();$('#mic').onclick=mic;OPTS(t,q);
