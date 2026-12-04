@@ -14,11 +14,12 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);backg
 .bg{position:fixed;inset:0;z-index:-1;background:#000;overflow:hidden}
 .bg::before{content:"";position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.07) 28%,transparent 36% 70%,rgba(255,255,255,.05) 78%,transparent 86%);animation:sw 40s linear infinite}
 @keyframes sw{to{transform:rotate(360deg)}}
-.bg i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 60px rgba(255,255,255,.05);animation:fl 16s ease-in-out infinite alternate}
+.bg i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.22),rgba(255,255,255,.05) 45%,transparent 72%);border:0;box-shadow:none;animation:fl 16s ease-in-out infinite alternate}
 .bg i:nth-child(1){width:34vmax;height:34vmax;left:-8vmax;top:6%}
 .bg i:nth-child(2){width:22vmax;height:22vmax;right:4%;top:-6vmax;animation-delay:-5s;animation-duration:20s}
 .bg i:nth-child(3){width:28vmax;height:28vmax;right:-8vmax;bottom:-6vmax;animation-delay:-9s;animation-duration:24s}
 .bg i:nth-child(4){width:12vmax;height:12vmax;left:38%;bottom:8%;animation-delay:-3s;animation-duration:14s}
+.bg i{display:none!important}
 @keyframes fl{0%{transform:translate(0,0) scale(1)}50%{transform:translate(5vmax,-6vmax) scale(1.08)}100%{transform:translate(-4vmax,5vmax) scale(.95)}}
 .glass{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:0 30px 70px -24px #000,inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 40px rgba(255,255,255,.03);border-radius:28px;position:relative;--mx:30%;--my:0%}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--a),rgba(255,255,255,.08),rgba(255,255,255,.75) 12%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.5) 72%,rgba(255,255,255,.08) 86%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 9s linear infinite}
@@ -105,8 +106,9 @@ main{order:1}.m{max-width:94%}}
 .empty .logo.fb{border-radius:32px;font-size:48px}
 .acts{flex-wrap:wrap}.f textarea{padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-size:14px;outline:0;resize:vertical;line-height:1.5}.f textarea:focus{border-color:rgba(255,255,255,.5)}
 @media(max-width:760px){.f textarea{font-size:16px}}
-.bg i{border:0;box-shadow:none;filter:blur(24px);opacity:.85}
-nav{overflow-y:hidden}
+/* hapus ring/lingkaran di tab bawah (hover lengket & outline fokus di HP) */
+nav .tab,nav .tab:focus,nav .tab:focus-visible,nav .tab:active{outline:0!important;-webkit-tap-highlight-color:transparent}
+nav .tab:not(.on),nav .tab:not(.on):hover,nav .tab:not(.on):focus,nav .tab:not(.on):active{background:none!important;border-color:transparent!important;box-shadow:none!important;transform:none!important}
 </style></head><body>
 <div class="bg"><i></i><i></i><i></i><i></i></div>
 <div id="app">
