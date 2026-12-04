@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.json">
+<title>Slate</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--ink:#f4f4f5;--mute:#8d8d94;--edge:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+::selection{background:rgba(255,255,255,.25)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#000;overflow:hidden;padding:env(safe-area-inset-top) 0 0}
+.bg{position:fixed;inset:0;z-index:-1;background:#000;overflow:hidden}
+.bg::before{content:"";position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.07) 28%,transparent 36% 70%,rgba(255,255,255,.05) 78%,transparent 86%);animation:sw 40s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}
+.bg i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 60px rgba(255,255,255,.05);backdrop-filter:blur(3px);animation:fl 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:34vmax;height:34vmax;left:-8vmax;top:6%}
+.bg i:nth-child(2){width:22vmax;height:22vmax;right:4%;top:-6vmax;animation-delay:-5s;animation-duration:20s}
+.bg i:nth-child(3){width:28vmax;height:28vmax;right:-8vmax;bottom:-6vmax;animation-delay:-9s;animation-duration:24s}
+.bg i:nth-child(4){width:12vmax;height:12vmax;left:38%;bottom:8%;animation-delay:-3s;animation-duration:14s}
+@keyframes fl{0%{transform:translate(0,0) scale(1)}50%{transform:translate(5vmax,-6vmax) scale(1.08)}100%{transform:translate(-4vmax,5vmax) scale(.95)}}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:0 30px 70px -24px #000,inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 40px rgba(255,255,255,.03);border-radius:28px;position:relative;--mx:30%;--my:0%}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--a),rgba(255,255,255,.08),rgba(255,255,255,.75) 12%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.5) 72%,rgba(255,255,255,.08) 86%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 9s linear infinite}
+@keyframes rot{to{--a:360deg}}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.11),transparent 60%),linear-gradient(118deg,rgba(255,255,255,.1) 0,transparent 24%)}
+svg{width:1em;height:1em;display:block}
+#app{display:grid;grid-template-columns:250px 1fr;gap:14px;height:100%;padding:14px;max-width:1200px;margin:auto}
+nav,main{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}main{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(12px)}}
+nav{padding:16px 12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#fff,#8e8e93);display:grid;place-items:center;color:#000;font-size:20px;box-shadow:0 0 30px rgba(255,255,255,.25),inset 0 1px 0 #fff;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+.tab{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;border:1px solid transparent;background:none;font:600 14px inherit;font-family:inherit;color:var(--mute);cursor:pointer;text-align:left;transition:.3s cubic-bezier(.2,.8,.2,1)}
+.tab .e{font-size:19px;width:22px;display:grid;place-items:center;transition:.3s}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.06);transform:translateX(3px)}
+.tab.on{color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border-color:rgba(255,255,255,.24);box-shadow:0 0 28px -6px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.35);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.tab.on .e{transform:scale(1.12)}
+@keyframes pop{from{transform:scale(.94)}}
+main{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px;gap:10px}
+header h1{font-size:19px;font-weight:800;letter-spacing:-.3px}header p{font-size:12.5px;color:var(--mute);margin-top:2px}
+.btn{font-family:inherit;font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;cursor:pointer;color:#fff;transition:.25s;display:inline-flex;align-items:center;gap:7px;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:.7s}
+.btn:hover::after{left:140%}
+.btn.p{background:linear-gradient(160deg,#fff,#c9c9ce);color:#000;box-shadow:0 0 30px -4px rgba(255,255,255,.35),inset 0 1px 0 #fff}
+.btn.s{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.g{color:var(--ink);background:rgba(255,255,255,.07)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.95)}
+#msgs{flex:1;overflow:auto;padding:8px 20px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.empty{margin:auto;text-align:center;max-width:380px;color:var(--mute);font-size:14px;line-height:1.6}
+.empty .logo{width:76px;height:76px;font-size:36px;margin:0 auto 16px;border-radius:26px;animation:fl2 4s ease-in-out infinite alternate}
+@keyframes fl2{to{transform:translateY(-8px);box-shadow:0 0 50px rgba(255,255,255,.4),inset 0 1px 0 #fff}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);font:500 12.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer;transition:.25s}.chip:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.m{max-width:min(720px,88%);padding:12px 16px;border-radius:22px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;border:1px solid rgba(255,255,255,.16);animation:in .45s cubic-bezier(.2,.9,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.96);filter:blur(6px)}}
+.m.u{align-self:flex-end;background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.m.a{align-self:flex-start;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.m pre{background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);color:#eee;padding:12px;border-radius:14px;overflow:auto;font-size:12.5px;margin:8px 0;white-space:pre}
+.m code{font-family:ui-monospace,monospace}
+.m img{max-width:100%;border-radius:16px;display:block;margin-top:6px}
+.acts{display:flex;gap:6px;margin-top:8px}.acts button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#ddd;border-radius:999px;padding:5px 11px;font:600 11.5px inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.2s}.acts button:hover{background:rgba(255,255,255,.16)}.acts svg{font-size:13px}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:#fff;animation:b 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.35}}
+.bar{display:flex;gap:8px;align-items:flex-end;padding:10px 14px 14px}
+.bar .in{flex:1;display:flex;align-items:flex-end;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:4px 6px 4px 16px;box-shadow:inset 0 2px 12px rgba(0,0,0,.6);transition:.3s}
+.bar .in:focus-within{border-color:rgba(255,255,255,.5);box-shadow:inset 0 2px 12px rgba(0,0,0,.6),0 0 30px -6px rgba(255,255,255,.3)}
+textarea,input,select{font-family:inherit;color:var(--ink)}
+.bar textarea{flex:1;border:0;background:none;outline:0;resize:none;font-size:14.5px;padding:10px 0;max-height:130px}
+::placeholder{color:#6e6e75}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;cursor:pointer;font-size:19px;flex:none;color:#fff;padding:0}
+.ic.mic{background:rgba(255,255,255,.07);color:var(--ink)}.ic.mic.rec{background:#ff453a;color:#fff;animation:b 1s infinite}
+.pane{padding:6px 20px 20px;overflow:auto;display:grid;gap:14px;max-width:560px}
+.f{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.f input{padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-size:14px;outline:0;transition:.3s}.f input:focus{border-color:rgba(255,255,255,.5)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.6;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;transition:.3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){
+#app{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:8px;gap:8px}
+nav{order:2;flex-direction:row;padding:6px;overflow-x:auto;border-radius:24px}.brand{display:none}
+.tab{flex-direction:column;gap:3px;padding:7px 11px;font-size:10.5px;min-width:62px;align-items:center;text-align:center}.tab:hover{transform:none}
+main{order:1}.m{max-width:94%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="bg"><i></i><i></i><i></i><i></i></div>
+<div id="app">
+<nav class="glass" id="nav"><div class="brand"><div class="logo"><img src="assets/icon.png" alt="" onerror="this.parentNode.innerHTML=I.spark">
+</div>Slate</div></nav>
+<main class="glass"><header><div><h1 id="ttl"></h1><p id="sub"></p></div><button class="btn g" id="clr"></button></header>
+<div id="view" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></main></div>
+<div id="toast" class="glass"></div>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const I={chat:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,pen:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,file:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>`,lang:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`,code:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>`,bulb:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>`,image:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>`,gear:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>`,send:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>`,mic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>`,copy:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,vol:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>`,spark:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg>`,trash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>`};
+const TOOLS=[
+{id:'chat',e:'chat',n:'Chat',d:'Tanya apa saja',sys:'Kamu adalah Slate, asisten AI yang ramah, jelas, dan ringkas. Jawab dalam bahasa yang dipakai pengguna.',ph:'Tulis pesan…',ex:['Jelaskan blockchain dengan sederhana','Buatkan jadwal belajar 1 minggu','Beri 5 tips fokus kerja']},
+{id:'tulis',e:'pen',n:'Tulis',d:'Tulis, perbaiki, ubah gaya',sys:'Kamu editor penulis profesional. Bantu menulis, memperbaiki tata bahasa, dan mengubah gaya (formal, santai, persuasif) sesuai permintaan. Kembalikan hasil teks yang siap pakai.',ph:'Tempel teks atau jelaskan tulisan yang kamu mau…',ex:['Buat email izin sakit yang sopan','Perbaiki tata bahasa teks ini: ','Ubah jadi gaya formal: ']},
+{id:'ringkas',e:'file',n:'Ringkas',d:'Rangkum teks panjang',sys:'Kamu perangkum teks. Berikan ringkasan singkat, lalu poin-poin penting. Tulis dalam bahasa teks asli kecuali diminta lain.',ph:'Tempel teks yang mau diringkas…',ex:['Ringkas dalam 3 poin: ','Buat ringkasan 1 paragraf: ']},
+{id:'terjemah',e:'lang',n:'Terjemah',d:'Terjemahkan antarbahasa',sys:'Kamu penerjemah. Terjemahkan teks pengguna. Jika bahasa tujuan tidak disebut: Indonesia→Inggris, selain itu→Indonesia. Balas hanya terjemahannya, lalu catatan nuansa singkat bila perlu.',ph:'Tulis teks, contoh: "ke Jepang: selamat pagi"',ex:['ke Inggris: Terima kasih atas bantuannya','ke Jepang: Selamat pagi, apa kabar?']},
+{id:'kode',e:'code',n:'Kode',d:'Bantu coding & debug',sys:'Kamu senior software engineer. Jelaskan singkat, beri kode dalam blok ```bahasa, dan tunjukkan penyebab bug bila ada.',ph:'Tempel kode atau jelaskan masalahmu…',ex:['Buat fungsi JS debounce','Jelaskan perbedaan let dan const','Cari bug: ']},
+{id:'ide',e:'bulb',n:'Ide',d:'Brainstorm & rencana',sys:'Kamu partner brainstorming kreatif. Beri ide beragam, konkret, dan bisa langsung dilakukan, dikelompokkan rapi.',ph:'Apa yang mau kamu pikirkan?',ex:['10 ide konten TikTok kuliner','Nama brand kopi lokal','Rencana bisnis kecil modal 1 juta']},
+{id:'gambar',e:'image',n:'Gambar',d:'Buat gambar dari teks',img:1,ph:'Deskripsikan gambar yang diinginkan…',ex:['kucing astronot di bulan, gaya cat air','kota futuristik saat senja, neon']},
+{id:'set',e:'gear',n:'Atur',d:'Koneksi AI & preferensi',set:1}];
+const S={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('slate_'+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('slate_'+k,JSON.stringify(v))}catch{}}};
+let cur=S.get('tab','chat'),hist=S.get('hist',{}),cfg=S.get('cfg',{name:''}),busy=false;
+const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),1800)};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function md(t){return esc(t).replace(/```(\w*)\n?([\s\S]*?)```/g,'<pre><code>$2</code></pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/!\[img\]\((.+?)\)/g,'<img src="$1" alt="hasil gambar">')}
+function nav(){const n=$('#nav');n.querySelectorAll('.tab').forEach(x=>x.remove());TOOLS.forEach(t=>{const b=document.createElement('button');b.className='tab'+(t.id==cur?' on':'');b.innerHTML=`<span class="e">${I[t.e]}</span>${t.n}`;b.onclick=()=>{cur=t.id;S.set('tab',cur);render()};n.appendChild(b)})}
+function render(){nav();const t=TOOLS.find(x=>x.id==cur);$('#ttl').textContent=t.n;$('#sub').textContent=t.d;$('#clr').style.display=t.set?'none':'';const v=$('#view');
+if(t.set)return settings(v);
+v.innerHTML=`<div id="msgs"></div><div class="bar"><div class="in"><textarea id="q" rows="1" placeholder="${t.ph}"></textarea></div><button class="ic mic" id="mic" aria-label="Suara">${I.mic}</button><button class="ic btn p" id="go" aria-label="Kirim">${I.send}</button></div>`;
+const q=$('#q');q.oninput=()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px'};q.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&innerWidth>760){e.preventDefault();send()}};$('#go').onclick=send;$('#mic').onclick=mic;
+const list=hist[cur]||[];const M=$('#msgs');
+if(!list.length){M.innerHTML=`<div class="empty"><div class="logo"><img src="assets/icon.png" alt="" onerror="this.parentNode.innerHTML=I.spark"></div><b style="color:var(--ink);font-size:17px">${cfg.name?'Hai, '+esc(cfg.name)+'!':'Halo, aku Slate'}</b><br>${t.d}. Mulai dengan satu ketukan atau tulis sendiri.<div class="chips">${t.ex.map(e=>`<button class="chip">${e}</button>`).join('')}</div></div>`;M.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{q.value=c.textContent;q.focus()})}
+else list.forEach(m=>add(m.r,m.c));M.scrollTop=M.scrollHeight}
+function add(r,c,loading){const d=document.createElement('div');d.className='m '+(r=='user'?'u':'a');if(loading)d.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';else{d.innerHTML=md(c);if(r!='user'){const a=document.createElement('div');a.className='acts';a.innerHTML=`<button>${I.copy}Salin</button><button>${I.vol}Bacakan</button>`;a.children[0].onclick=()=>{navigator.clipboard?.writeText(c);toast('Tersalin')};a.children[1].onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.replace(/[`*#]/g,''));u.lang='id-ID';speechSynthesis.speak(u)};d.appendChild(a)}}
+const M=$('#msgs');M.querySelector('.empty')?.remove();M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
+async function send(){const q=$('#q'),text=q.value.trim();if(!text||busy)return;const t=TOOLS.find(x=>x.id==cur);
+q.value='';q.style.height='auto';busy=true;(hist[cur]=hist[cur]||[]).push({r:'user',c:text});add('user',text);const L=add('a','',1);let out='';
+try{if(t.img&&!window.SLATE.DEMO){const seed=Math.floor(Math.random()*1e6);const u=`https://image.pollinations.ai/prompt/${encodeURIComponent(text)}?width=768&height=768&nologo=true&seed=${seed}`;await new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=()=>no(new Error('Gambar gagal dibuat. Cek koneksi internet.'));i.src=u});out=`Ini hasilnya:\n![img](${u})`}
+else{const msgs=hist[cur].slice(-20).map(m=>({role:m.r=='user'?'user':'assistant',content:m.c}));
+if(window.SLATE.DEMO){await new Promise(r=>setTimeout(r,900));out='Ini **mode demo** untuk melihat tampilan. Versi asli menjawab lewat server Slate dengan AI sungguhan.'}else{
+const r=await fetch((window.SLATE.BACKEND||'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:cur,name:cfg.name,messages:msgs})});
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Server error ('+r.status+')');out=j.reply}}
+hist[cur].push({r:'assistant',c:out});S.set('hist',hist)}catch(e){out='Gagal: '+(e.message=='Failed to fetch'?'Tidak bisa terhubung ke server Slate. Periksa internet atau alamat BACKEND di config.js.':e.message);hist[cur].pop()}
+L.remove();add('assistant',out);busy=false}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('Browser tidak mendukung suara');const b=$('#mic'),r=new R();r.lang='id-ID';b.classList.add('rec');r.onresult=e=>{$('#q').value+=e.results[0][0].transcript};r.onend=()=>b.classList.remove('rec');r.onerror=()=>{b.classList.remove('rec');toast('Izin mikrofon ditolak')};r.start()}
+function settings(v){v.innerHTML=`<div class="pane"><div class="note">API key AI disimpan aman di server Slate, bukan di perangkat ini.</div>
+<label class="f">Nama panggilan<input id="n" value="${esc(cfg.name)}" placeholder="Opsional"></label>
+<div style="display:flex;gap:10px"><button class="btn p" id="sv">Simpan</button><button class="btn s" id="ex">Ekspor chat</button><button class="btn g" id="rs">Reset semua</button></div></div>`;
+$('#sv').onclick=()=>{cfg={name:$('#n').value.trim()};S.set('cfg',cfg);toast('Tersimpan')};
+$('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(hist,null,2)],{type:'application/json'}));a.download='slate-chat.json';a.click()};
+$('#rs').onclick=()=>{if(confirm('Hapus semua chat dan pengaturan?')){localStorage.clear();location.reload()}}}
+$('#clr').innerHTML=I.trash+'Hapus chat';$('#clr').onclick=()=>{if(!(hist[cur]||[]).length)return;hist[cur]=[];S.set('hist',hist);render();toast('Chat dihapus')};
+addEventListener('pointermove',e=>document.querySelectorAll('.glass').forEach(g=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}));
+render();
+</script></body></html>
