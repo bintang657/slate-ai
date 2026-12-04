@@ -21,13 +21,16 @@ module.exports=async(req,res)=>{
   const b=req.body||{};const m=b.messages;
   if(!Array.isArray(m)||!m.length||m.length>20||m.some(x=>typeof x.content!=='string'||x.content.length>8000||!['user','assistant'].includes(x.role)))
     return send(res,400,{error:'Format pesan tidak valid'});
-  const sys=(P[b.tool]||P.chat)+(typeof b.name==='string'&&b.name?` Nama pengguna: ${b.name.slice(0,40)}.`:'');
+  const sys=(P[b.tool]||P.chat)+` Hari ini ${new Date().toLocaleDateString('id-ID',{dateStyle:'full',timeZone:'Asia/Jakarta'})}. Gunakan format markdown seperlunya (daftar, **tebal**, blok kode).`+(typeof b.name==='string'&&b.name?` Nama pengguna: ${b.name.slice(0,40)}.`:'')+(typeof b.opt==='string'&&b.opt?` Preferensi pengguna - ${b.opt.slice(0,80)}.`:'');
+  const stream=b.stream===true;
   try{
     const r=await fetch((process.env.API_URL||'https://openrouter.ai/api/v1')+'/chat/completions',{method:'POST',
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.API_KEY},
-      body:JSON.stringify({model:process.env.MODEL||'google/gemini-2.0-flash-001',messages:[{role:'system',content:sys},...m.map(x=>({role:x.role,content:x.content}))]})});
-    const j=await r.json();
-    if(!r.ok)return send(res,502,{error:j.error?.message||'AI provider error'});
-    send(res,200,{reply:j.choices[0].message.content});
-  }catch(e){send(res,502,{error:'Gagal menghubungi AI provider'})}
+      body:JSON.stringify({model:process.env.MODEL||'openai/gpt-oss-20b',max_tokens:3000,stream,messages:[{role:'system',content:sys},...m.map(x=>({role:x.role,content:x.content}))]})});
+    if(!r.ok){let j={};try{j=await r.json()}catch{}return send(res,502,{error:j.error?.message||'AI provider error'})}
+    if(!stream){const j=await r.json();return send(res,200,{reply:j.choices[0].message.content})}
+    res.statusCode=200;res.setHeader('Content-Type','text/event-stream; charset=utf-8');res.setHeader('Cache-Control','no-cache, no-transform');
+    for await(const ch of r.body)res.write(ch);
+    res.end();
+  }catch(e){if(!res.headersSent)send(res,502,{error:'Gagal menghubungi AI provider'});else res.end()}
 };
