@@ -89,6 +89,13 @@ main{order:1}.m{max-width:94%}}
 .cur{display:inline-block;width:7px;height:15px;background:#fff;margin-left:2px;vertical-align:-2px;border-radius:2px;animation:b 1s infinite}
 .m.a:not(:last-child) .rg{display:none}.m a{text-underline-offset:3px}
 @media(max-width:760px){#app{padding-bottom:calc(8px + env(safe-area-inset-bottom))}nav{justify-content:space-between;gap:2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.tab{flex-direction:row;gap:6px;padding:9px;min-width:0;flex:none;font-size:12.5px}.tab .e{width:20px}.tab .l{display:none}.tab.on .l{display:inline}.bar textarea,.f input{font-size:16px}.bar{padding:8px 10px 10px}header{padding:14px 14px 6px}#msgs{padding:8px 12px}}
+.logo{width:52px;height:52px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.logo img{object-fit:contain;filter:drop-shadow(0 4px 14px rgba(255,255,255,.22))}
+.logo.fb{background:linear-gradient(145deg,#fff,#8e8e93);border-radius:16px;box-shadow:0 0 30px rgba(255,255,255,.25),inset 0 1px 0 #fff}
+.brand{gap:12px;font-size:23px}
+.empty .logo{width:140px;height:140px;margin:0 auto 18px;border-radius:0;animation:fl2 4s ease-in-out infinite alternate}
+.empty .logo.fb{border-radius:42px;font-size:64px}
+@keyframes fl2{to{transform:translateY(-9px)}}
 </style></head><body>
 <div class="bg"><i></i><i></i><i></i><i></i></div>
 <div id="app">
@@ -134,7 +141,7 @@ function paint(L,t){const M=$('#msgs');if(!M||!L.isConnected)return;const nb=M.s
 function gobtn(){const b=$('#go');if(!b)return;b.innerHTML=busy?I.stop:I.send;b.onclick=busy?()=>ctl&&ctl.abort():send;b.setAttribute('aria-label',busy?'Berhenti':'Kirim')}
 function OPTS(t,q){const od=$('#opts');if(t.o){od.innerHTML=`<span>${t.ol}</span>`+t.o.map(x=>`<button class="chip${opts[cur]==x?' on':''}">${x}</button>`).join('');od.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{opts[cur]=opts[cur]==b.textContent?'':b.textContent;S.set('opts',opts);od.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.textContent==opts[cur]))})}else od.remove();
 if(t.f){$('#at').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let x=String(r.result);if(x.length>7500){x=x.slice(0,7500);toast('File dipotong 7.500 karakter')}q.value=(q.value?q.value+'\n\n':'')+x;q.oninput()};r.readAsText(f);e.target.value=''}}}
-function fixLogos(){document.querySelectorAll('img.lg').forEach(i=>{const f=()=>{i.parentNode.innerHTML=I.spark};if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f,{once:true})})}
+function fixLogos(){document.querySelectorAll('img.lg').forEach(i=>{const f=()=>{const p=i.parentNode;p.classList.add('fb');p.innerHTML=I.spark};if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f,{once:true})})}
 function send(){const q=$('#q'),t=q.value.trim();if(!t||busy)return;q.value='';q.style.height='auto';(hist[cur]=hist[cur]||[]).push({r:'user',c:t});add('user',t);run()}
 async function run(){const tab=cur,T=TOOLS.find(x=>x.id==tab),list=hist[tab],o=opts[tab]||'';busy=true;gobtn();const L=add('a','',1);let out='';ctl=new AbortController();
 try{const last=list[list.length-1].c;
